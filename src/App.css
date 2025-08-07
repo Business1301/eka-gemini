@@ -1,38 +1,299 @@
-.App {
+/* src/App.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Apply Inter font globally and set basic text color */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #f8f8f8; /* Light background for the whole page */
+}
+
+/* Basic styling for the main app container */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensure it takes at least full viewport height */
+}
+
+/* Styling for the navigation bar */
+nav {
+  background-color: #004d40; /* Dark green for nav */
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+}
+
+nav .logo {
+  color: #e0f2f7; /* Light blue-green for logo text */
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-right: 1rem;
+}
+
+nav .nav-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap; /* Allow links to wrap */
+}
+
+nav .nav-links a {
+  color: #a7ffeb; /* Lighter blue-green for links */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+  padding: 0.5rem 0; /* Add padding for better touch targets */
+}
+
+nav .nav-links a:hover {
+  color: #ffffff; /* White on hover */
+}
+
+/* Styling for main content areas */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  flex-grow: 1; /* Allow content to push footer down */
+}
+
+h1, h2, h3 {
+  color: #004d40; /* Dark green for headings */
+  margin-bottom: 1rem;
+}
+
+p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Styling for buttons */
+.btn-primary {
+  background-color: #00796b; /* Teal for primary buttons */
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+  background-color: #004d40; /* Darker teal on hover */
+  transform: translateY(-2px);
+}
+
+/* Form specific styling */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #004d40;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box; /* Include padding in width */
+  transition: border-color 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group input[type="number"]:focus,
+.form-group textarea:focus {
+  border-color: #00796b; /* Teal border on focus */
+  outline: none;
+}
+
+textarea {
+  resize: vertical; /* Allow vertical resizing */
+  min-height: 100px;
+}
+
+/* Footer styling */
+footer {
+  background-color: #333; /* Dark grey for footer */
+  color: #e0f2f7;
   text-align: center;
+  padding: 1.5rem 2rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+  nav .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  nav .nav-links a {
+    padding: 0.5rem 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .container {
+    margin: 1rem auto;
+    padding: 1rem;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+@media (max-width: 480px) {
+  nav .logo {
+    font-size: 1.5rem;
+  }
+
+  nav .nav-links {
+    gap: 0.8rem;
+  }
+
+  nav .nav-links a {
+    font-size: 0.9rem;
+  }
+
+  .btn-primary {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Specific styles for the product showcase on Home page */
+.product-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.product-card {
+  background-color: #e0f2f7; /* Light blue-green for cards */
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  flex: 1 1 calc(33% - 2rem); /* 3 cards per row on desktop */
+  min-width: 280px; /* Minimum width for cards */
+  box-sizing: border-box;
+}
+
+.product-card h3 {
+  color: #004d40;
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+}
+
+.product-card p {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.product-card .product-icon {
+  font-size: 3rem;
+  color: #00796b; /* Teal for icons */
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .product-card {
+    flex: 1 1 calc(50% - 2rem); /* 2 cards per row on tablet */
+  }
+}
+
+@media (max-width: 600px) {
+  .product-card {
+    flex: 1 1 100%; /* 1 card per row on mobile */
+  }
+}
+
+/* Specific styles for Benefits page */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.benefit-item {
+  background-color: #e0f2f7;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  text-align: center;
 }
 
-.App-link {
-  color: #61dafb;
+.benefit-item .icon {
+  font-size: 3.5rem;
+  color: #00796b;
+  margin-bottom: 1rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.benefit-item h3 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  color: #004d40;
+}
+
+.benefit-item p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Message box for success/error */
+.message-box {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.message-box.success {
+  background-color: #e6ffed;
+  color: #1a7d3c;
+  border: 1px solid #1a7d3c;
+}
+
+.message-box.error {
+  background-color: #ffe6e6;
+  color: #cc0000;
+  border: 1px solid #cc0000;
 }
