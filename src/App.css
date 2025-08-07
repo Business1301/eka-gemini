@@ -1,203 +1,231 @@
-/* src/App.css */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-/* Apply Inter font globally and set basic text color */
-body {
-  font-family: 'Inter', sans-serif;
-  color: #333;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  background-color: #f8f8f8; /* Light background for the whole page */
-}
-
-/* Basic styling for the main app container */
+/* Main Layout */
 #root {
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* Ensure it takes at least full viewport height */
+  min-height: 100vh;
+  padding: 1rem;
 }
 
-/* Styling for the navigation bar */
+/* Navigation */
 nav {
-  background-color: #004d40; /* Dark green for nav */
+  composes: glass;
   padding: 1rem 2rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+  flex-wrap: wrap;
+  position: sticky;
+  top: 1rem;
+  z-index: 1000;
 }
 
 nav .logo {
-  color: #e0f2f7; /* Light blue-green for logo text */
+  color: var(--primary-dark);
   font-size: 1.8rem;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
-  margin-right: 1rem;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
 }
 
 nav .nav-links {
   display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap; /* Allow links to wrap */
+  gap: 2rem;
+  align-items: center;
 }
 
 nav .nav-links a {
-  color: #a7ffeb; /* Lighter blue-green for links */
+  color: var(--text-primary);
   text-decoration: none;
   font-weight: 500;
   font-size: 1rem;
-  transition: color 0.3s ease;
-  padding: 0.5rem 0; /* Add padding for better touch targets */
+  transition: var(--transition);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
 }
 
 nav .nav-links a:hover {
-  color: #ffffff; /* White on hover */
-}
-
-/* Styling for main content areas */
-.container {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  flex-grow: 1; /* Allow content to push footer down */
-}
-
-h1, h2, h3 {
-  color: #004d40; /* Dark green for headings */
-  margin-bottom: 1rem;
-}
-
-p {
-  line-height: 1.6;
-  margin-bottom: 1rem;
-}
-
-/* Styling for buttons */
-.btn-primary {
-  background-color: #00796b; /* Teal for primary buttons */
-  color: white;
-  padding: 0.8rem 1.5rem;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: 600;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.btn-primary:hover {
-  background-color: #004d40; /* Darker teal on hover */
+  background: rgba(255, 255, 255, 0.2);
   transform: translateY(-2px);
 }
 
-/* Form specific styling */
+/* Container */
+.container {
+  composes: glass;
+  max-width: 1200px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  flex-grow: 1;
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 3rem;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: 2.25rem;
+  color: var(--primary-dark);
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: white;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+}
+
+/* Forms */
 .form-group {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
-  color: #004d40;
+  color: var(--text-primary);
 }
 
-.form-group input[type="text"],
-.form-group input[type="email"],
-.form-group input[type="tel"],
-.form-group input[type="number"],
-.form-group textarea {
+.form-control {
   width: 100%;
-  padding: 0.8rem;
-  border: 1px solid #ccc;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 8px;
   font-size: 1rem;
-  box-sizing: border-box; /* Include padding in width */
-  transition: border-color 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  color: var(--text-primary);
+  transition: var(--transition);
 }
 
-.form-group input[type="text"]:focus,
-.form-group input[type="email"]:focus,
-.form-group input[type="tel"]:focus,
-.form-group input[type="number"]:focus,
-.form-group textarea:focus {
-  border-color: #00796b; /* Teal border on focus */
+.form-control:focus {
   outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
 }
 
-textarea {
-  resize: vertical; /* Allow vertical resizing */
-  min-height: 100px;
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
 }
 
-/* Footer styling */
+/* Card */
+.card {
+  composes: glass;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Footer */
 footer {
-  background-color: #333; /* Dark grey for footer */
-  color: #e0f2f7;
+  composes: glass;
   text-align: center;
-  padding: 1.5rem 2rem;
-  margin-top: 2rem;
+  padding: 2rem;
+  margin: 1rem;
+  color: var(--text-primary);
   font-size: 0.9rem;
 }
 
-/* Responsive adjustments */
+/* Responsive Design */
 @media (max-width: 768px) {
   nav {
     flex-direction: column;
     align-items: flex-start;
+    padding: 1rem;
   }
 
   nav .nav-links {
     flex-direction: column;
     width: 100%;
     margin-top: 1rem;
+    gap: 0.5rem;
   }
 
   nav .nav-links a {
-    padding: 0.5rem 0;
     width: 100%;
-    text-align: center;
+    text-align: left;
+    padding: 0.75rem 0.5rem;
   }
 
   .container {
-    margin: 1rem auto;
-    padding: 1rem;
+    padding: 1.5rem;
+    margin: 0.5rem auto;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
   }
 }
 
-@media (max-width: 480px) {
-  nav .logo {
-    font-size: 1.5rem;
-  }
-
-  nav .nav-links {
-    gap: 0.8rem;
-  }
-
-  nav .nav-links a {
-    font-size: 0.9rem;
-  }
-
-  .btn-primary {
-    padding: 0.7rem 1.2rem;
-    font-size: 0.9rem;
-  }
+/* Utility Classes */
+.text-center {
+  text-align: center;
 }
 
-/* Specific styles for the product showcase on Home page */
-.product-showcase {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-  margin-top: 2rem;
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mt-5 { margin-top: 3rem; }
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+.mb-5 { margin-bottom: 3rem; };
 }
 
 .product-card {
